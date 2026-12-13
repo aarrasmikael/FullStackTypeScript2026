@@ -80,6 +80,54 @@ article a {
   text-decoration: none;
 }
 
+/* Muokkauslomake on leveämpi kuin kirjautumislomake */
+.post-form {
+  max-width: 100%;
+}
+
+.post-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-weight: 600;
+}
+
+/* label on lihavoitu, mutta kenttiin kirjoitettu teksti ei */
+.post-form input,
+.post-form textarea {
+  font-weight: 400;
+}
+
+.post-form textarea {
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Linkki, joka näyttää napilta */
+.button-link {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  background: #3b5bdb;
+  color: #fff;
+  text-decoration: none;
+}
+
+.button-link.secondary {
+  background: #e4e7ee;
+  color: #1f2430;
+}
+
+article a.button-link {
+  color: #fff;
+}
+
 .meta {
   margin: 0.2rem 0;
   font-size: 0.85rem;

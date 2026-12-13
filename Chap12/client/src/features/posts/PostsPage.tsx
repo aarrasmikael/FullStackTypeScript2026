@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { postsApi } from "../../api/endpoints";
 import { useAppSelector } from "../../store/hooks";
 import type { Post } from "../../types";
+import { canModifyPost } from "./permissions";
 
 export function PostsPage() {
   const user = useAppSelector((state) => state.auth.user);
@@ -50,13 +51,6 @@ export function PostsPage() {
     });
   }
 
-  // UX:aa varten: palvelin tarkistaa oikeudet silti aina
-  const canModify = (post: Post) =>
-    user !== null &&
-    (user.id === post.authorId ||
-      user.role === "ADMIN" ||
-      user.role === "MODERATOR");
-
   if (isLoading) {
     return <p>Loading posts...</p>;
   }
@@ -77,7 +71,7 @@ export function PostsPage() {
             {post.content.slice(0, 150)}
             {post.content.length > 150 ? "..." : ""}
           </p>
-          {canModify(post) && (
+          {canModifyPost(user, post) && (
             <button onClick={() => handleDelete(post.id)}>Delete</button>
           )}
         </article>
